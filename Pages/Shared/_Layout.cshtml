@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kartal Clinic</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div>
+                <h1>Kartal Clinic</h1>
+                <p>Appointment Management System</p>
+            </div>
+
+            <nav class="site-nav">
+                <span class="nav-group-label">Clinic Pages</span>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-page="/Index">Home</a>
+                        <a asp-page="/Patients">Patients</a>
+                        <a asp-page="/Doctors">Doctors</a>
+                        <a asp-page="/Departments">Departments</a>
+                        <a asp-page="/AppointmentCreate">Create Appointment</a>
+                        <a asp-page="/AppointmentList">Existing Appointments</a>
+                    }
+                    @if (User.IsInRole("Doctor"))
+                    {
+                        <a asp-page="/DoctorDashboard">My Doctor Page</a>
+                    }
+                    @if (User.IsInRole("Patient"))
+                    {
+                        <a asp-page="/PatientDashboard">My Patient Page</a>
+                    }
+                    <form method="post" asp-page="/Login" asp-page-handler="Logout" class="nav-logout-form">
+                        <button type="submit" class="nav-logout-button">Logout</button>
+                    </form>
+                    <span class="nav-muted">Signed in as @User.Identity.Name.</span>
+                }
+                else
+                {
+                    <a asp-page="/Login">Login</a>
+                    <a asp-page="/Register">Patient Register</a>
+                    <span class="nav-muted">Login is required to manage clinic records.</span>
+                }
+            </nav>
+        </header>
+
+        <main class="page-content">
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+@page
+@model DoctorDashboardModel
+@{
+    ViewData["Title"] = "Doctor Page";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <p class="section-pill">Doctor Page</p>
+        <h2>Welcome, Dr. @Model.Doctor.FirstName @Model.Doctor.LastName</h2>
+        <p>Review your clinic information and appointments here.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message @(Model.StatusType == "error" ? "message-error" : "message-success")">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">My Information</p>
+        <p><strong>Name:</strong> Dr. @Model.Doctor.FirstName @Model.Doctor.LastName</p>
+        <p><strong>Phone:</strong> @(string.IsNullOrWhiteSpace(Model.Doctor.Phone) ? "-" : Model.Doctor.Phone)</p>
+        <p><strong>Email:</strong> @(string.IsNullOrWhiteSpace(Model.Doctor.Email) ? "-" : Model.Doctor.Email)</p>
+        <p><strong>Department:</strong> @Model.Doctor.DepartmentName</p>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head panel-head-tight">
+        <p class="section-pill">Upcoming</p>
+        <h3>Upcoming Appointments</h3>
+        <p>Appointments scheduled for now or later.</p>
+    </div>
+
+    @if (Model.UpcomingAppointments.Count == 0)
+    {
+        <p class="empty-note">No upcoming appointments found.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date and Time</th>
+                        <th>Patient</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model.UpcomingAppointments)
+                    {
+                        <tr>
+                            <td>@appointment.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@appointment.PatientName</td>
+                            <td>@appointment.Status</td>
+                            <td>
+                                @if (appointment.Status == "Scheduled" && appointment.AppointmentDateTime > DateTime.Now)
+                                {
+                                    <form method="post" asp-page-handler="Cancel">
+                                        <input type="hidden" name="appointmentId" value="@appointment.AppointmentId" />
+                                        <button type="submit" class="btn btn-soft">Cancel</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="panel">
+    <div class="panel-head panel-head-tight">
+        <p class="section-pill">Past</p>
+        <h3>Past Appointments</h3>
+        <p>Appointments earlier than the current time.</p>
+    </div>
+
+    @if (Model.PastAppointments.Count == 0)
+    {
+        <p class="empty-note">No past appointments found.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date and Time</th>
+                        <th>Patient</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model.PastAppointments)
+                    {
+                        <tr>
+                            <td>@appointment.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@appointment.PatientName</td>
+                            <td>@appointment.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,50 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Login</h2>
+        <p>Sign in before managing clinic records.</p>
+        <p>The admin account can open the clinic pages and manage saved information.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message message-error">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">User Account</p>
+        <p>Use a username and password saved in the users table.</p>
+        <p>Patients can create a new account from the register page.</p>
+    </div>
+
+    <form method="post" class="form-card form-card-narrow">
+        <div class="subsection-head">
+            <h3>Login Details</h3>
+            <p>Enter a saved username and password.</p>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Username">Username</label>
+            <input asp-for="Username" class="text-input" autocomplete="username" />
+            <p class="field-help">Use a username from the users table.</p>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" type="password" class="text-input" autocomplete="current-password" />
+            <p class="field-help">Enter the password for that user.</p>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" asp-page-handler="Login" class="btn">Login</button>
+            <a asp-page="/Register" class="btn btn-light">Patient Register</a>
+        </div>
+    </form>
+</section>

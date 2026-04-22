@@ -1,0 +1,86 @@
+@page
+@model AppointmentListModel
+@{
+    ViewData["Title"] = "Existing Appointments";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Existing Appointments</h2>
+        <p>Review saved appointment records here.</p>
+        <p>Use this page to check current appointment information.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message @(Model.StatusType == "error" ? "message-error" : "message-success")">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">Appointment List</p>
+        <p>Review existing appointments in the table below.</p>
+        <p>Patient, doctor, department, and appointment time are shown together.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head panel-head-tight">
+        <p class="section-pill">Saved Records</p>
+        <h3>Appointment List</h3>
+        <p class="section-line">Existing appointments</p>
+        <p>Review scheduled appointments and their related patient and doctor details.</p>
+    </div>
+
+    @if (Model.Appointments.Count == 0)
+    {
+        <p class="empty-note">No appointment records have been saved yet.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date and Time</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model.Appointments)
+                    {
+                        <tr>
+                            <td>@appointment.AppointmentId</td>
+                            <td>@appointment.PatientName</td>
+                            <td>@appointment.DoctorName</td>
+                            <td>@appointment.DepartmentName</td>
+                            <td>@appointment.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@appointment.Status</td>
+                            <td>@(string.IsNullOrWhiteSpace(appointment.Notes) ? "-" : appointment.Notes)</td>
+                            <td>
+                                @if (appointment.Status == "Scheduled" && appointment.AppointmentDateTime > DateTime.Now)
+                                {
+                                    <form method="post" asp-page-handler="Cancel">
+                                        <input type="hidden" name="appointmentId" value="@appointment.AppointmentId" />
+                                        <button type="submit" class="btn btn-soft">Cancel</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,73 @@
+@page
+@model AppointmentCreateModel
+@{
+    ViewData["Title"] = "Create Appointment";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Create Appointment</h2>
+        <p>Fill in the form below to create a new appointment.</p>
+        <p>Select a patient, a doctor, and a valid appointment time.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message @(Model.StatusType == "error" ? "message-error" : "message-success")">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">Appointment Rules</p>
+        <ul class="rule-list">
+            <li>Choose both a patient and a doctor before saving.</li>
+            <li>Use a future date and time.</li>
+            <li>The same doctor cannot be booked twice for the same time.</li>
+        </ul>
+    </div>
+
+    <form method="post" class="form-card">
+        <div class="subsection-head">
+            <h3>Appointment Details</h3>
+            <p>Check the selected patient, doctor, and time before creating the appointment.</p>
+        </div>
+
+        <div class="form-grid-two">
+            <div class="form-row">
+                <label asp-for="PatientId">Patient</label>
+                <select asp-for="PatientId" class="select-input">
+                    <option value="0">Select Patient</option>
+                    @foreach (var patient in Model.Patients)
+                    {
+                        <option value="@patient.PatientId">@patient.FirstName @patient.LastName</option>
+                    }
+                </select>
+                <p class="field-help">Choose the patient for this appointment.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="DoctorId">Doctor</label>
+                <select asp-for="DoctorId" class="select-input">
+                    <option value="0">Select Doctor</option>
+                    @foreach (var doctor in Model.Doctors)
+                    {
+                        <option value="@doctor.DoctorId">@doctor.FirstName @doctor.LastName - @doctor.DepartmentName</option>
+                    }
+                </select>
+                <p class="field-help">Choose the doctor who will see the patient.</p>
+            </div>
+
+            <div class="form-row form-row-span-two">
+                <label asp-for="AppointmentDateTimeText">Appointment Date and Time</label>
+                <input asp-for="AppointmentDateTimeText" type="datetime-local" class="text-input" min="@Model.MinimumAppointmentTime" />
+                <p class="field-help">Choose a future date and time before saving the appointment.</p>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" asp-page-handler="Create" class="btn">Create Appointment</button>
+            <button type="submit" asp-page-handler="Clear" class="btn btn-light">Clear</button>
+        </div>
+    </form>
+</section>

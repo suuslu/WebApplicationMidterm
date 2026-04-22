@@ -1,0 +1,149 @@
+@page
+@model DoctorsModel
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Doctors</h2>
+        <p>Add, update, and remove doctor records here.</p>
+        <p>Choose a department before saving doctor information.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message @(Model.StatusType == "error" ? "message-error" : "message-success")">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">Doctor Form</p>
+        <p>Fill in the form below to add a new doctor.</p>
+        <p>Select the correct department before saving the record.</p>
+    </div>
+
+    <form method="post" class="form-card">
+        <input asp-for="DoctorId" type="hidden" />
+
+        <div class="subsection-head">
+            <h3>Doctor Details</h3>
+            <p>Choose a department before saving doctor information.</p>
+        </div>
+
+        <div class="form-grid-two">
+            <div class="form-row">
+                <label asp-for="FirstName">First Name</label>
+                <input asp-for="FirstName" class="text-input" />
+                <p class="field-help">Enter the doctor's first name.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="LastName">Last Name</label>
+                <input asp-for="LastName" class="text-input" />
+                <p class="field-help">Enter the doctor's last name.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Phone">Phone</label>
+                <input asp-for="Phone" class="text-input" />
+                <p class="field-help">This can be left empty if it is not available.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" class="text-input" />
+                <p class="field-help">This can be left empty if it is not available.</p>
+            </div>
+
+            <div class="form-row form-row-span-two">
+                <label asp-for="DepartmentId">Department</label>
+                <select asp-for="DepartmentId" class="select-input">
+                    <option value="0">Select Department</option>
+                    @foreach (var department in Model.Departments)
+                    {
+                        <option value="@department.DepartmentId">@department.DepartmentName</option>
+                    }
+                </select>
+                <p class="field-help">Each doctor should be linked to one department.</p>
+            </div>
+        </div>
+
+        <div class="subsection-head">
+            <h3>Doctor Login Account</h3>
+            <p>Enter these only when adding a new doctor.</p>
+        </div>
+
+        <div class="form-grid-two">
+            <div class="form-row">
+                <label asp-for="DoctorUsername">Username</label>
+                <input asp-for="DoctorUsername" class="text-input" autocomplete="off" />
+                <p class="field-help">This username will be used by the doctor to log in.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="DoctorPassword">Password</label>
+                <input asp-for="DoctorPassword" type="password" class="text-input" autocomplete="new-password" />
+                <p class="field-help">This password will be used by the doctor to log in.</p>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" asp-page-handler="Add" class="btn">Add Doctor</button>
+            <button type="submit" asp-page-handler="Update" class="btn">Update Doctor</button>
+            <button type="submit" asp-page-handler="Delete" class="btn btn-soft">Delete Doctor</button>
+            <button type="submit" asp-page-handler="Clear" class="btn btn-light">Clear</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-head panel-head-tight">
+        <p class="section-pill">Saved Records</p>
+        <h3>Doctor List</h3>
+        <p class="section-line">Current doctor records</p>
+        <p>Select a row to load that doctor into the form.</p>
+    </div>
+
+    @if (Model.Doctors.Count == 0)
+    {
+        <p class="empty-note">No doctor records have been saved yet.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Doctor ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doctor in Model.Doctors)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-page="/Doctors" asp-route-editId="@doctor.DoctorId">Select</a>
+                            </td>
+                            <td>@doctor.DoctorId</td>
+                            <td>@doctor.FirstName</td>
+                            <td>@doctor.LastName</td>
+                            <td>@doctor.Phone</td>
+                            <td>@doctor.Email</td>
+                            <td>@(string.IsNullOrWhiteSpace(doctor.Username) ? "-" : doctor.Username)</td>
+                            <td>@doctor.DepartmentName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

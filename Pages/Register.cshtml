@@ -1,0 +1,89 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Patient Register";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Patient Register</h2>
+        <p>Create a patient account before logging in.</p>
+        <p>This page is only for patient registration.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message message-error">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="soft-note">
+        <p class="section-pill">Patient Account</p>
+        <p>Doctors and admins use accounts created in the database.</p>
+        <p>New patients can register here and then log in.</p>
+    </div>
+
+    <form method="post" class="form-card">
+        <div class="subsection-head">
+            <h3>Account Details</h3>
+            <p>Choose a username and password for the patient account.</p>
+        </div>
+
+        <div class="form-grid-two">
+            <div class="form-row">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username" class="text-input" autocomplete="username" />
+                <p class="field-help">Username must be unique.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" class="text-input" autocomplete="new-password" />
+                <p class="field-help">This password will be used on the login page.</p>
+            </div>
+        </div>
+
+        <div class="subsection-head">
+            <h3>Patient Details</h3>
+            <p>Enter the patient contact information.</p>
+        </div>
+
+        <div class="form-grid-two">
+            <div class="form-row">
+                <label asp-for="FirstName">First Name</label>
+                <input asp-for="FirstName" class="text-input" />
+                <p class="field-help">Enter the patient's first name.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="LastName">Last Name</label>
+                <input asp-for="LastName" class="text-input" />
+                <p class="field-help">Enter the patient's last name.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Phone">Phone</label>
+                <input asp-for="Phone" class="text-input" />
+                <p class="field-help">Enter a phone number.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" class="text-input" />
+                <p class="field-help">Enter an email address.</p>
+            </div>
+
+            <div class="form-row">
+                <label asp-for="DateOfBirthText">Date of Birth</label>
+                <input asp-for="DateOfBirthText" type="date" class="text-input" />
+                <p class="field-help">Choose the patient's date of birth.</p>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" asp-page-handler="Register" class="btn">Register Patient</button>
+            <a asp-page="/Login" class="btn btn-light">Back to Login</a>
+        </div>
+    </form>
+</section>

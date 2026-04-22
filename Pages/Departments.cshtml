@@ -1,0 +1,75 @@
+@page
+@model DepartmentsModel
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Departments</h2>
+        <p>Add, update, and remove department records here.</p>
+        <p>Select a record if you want to edit or delete it.</p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="message @(Model.StatusType == "error" ? "message-error" : "message-success")">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <form method="post" class="form-card form-card-narrow">
+        <input asp-for="DepartmentId" type="hidden" />
+
+        <div class="form-row">
+            <label asp-for="DepartmentName">Department Name</label>
+            <input asp-for="DepartmentName" class="text-input" />
+            <p class="field-help">Examples: Cardiology, Pediatrics, Neurology</p>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" asp-page-handler="Add" class="btn">Add Department</button>
+            <button type="submit" asp-page-handler="Update" class="btn">Update Department</button>
+            <button type="submit" asp-page-handler="Delete" class="btn btn-soft">Delete Department</button>
+            <button type="submit" asp-page-handler="Clear" class="btn btn-light">Clear</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-head panel-head-tight">
+        <h3>Department List</h3>
+        <p>Select a row to load that department into the form.</p>
+    </div>
+
+    @if (Model.Departments.Count == 0)
+    {
+        <p class="empty-note">No departments have been added yet.</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Department ID</th>
+                        <th>Department Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var department in Model.Departments)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-page="/Departments" asp-route-editId="@department.DepartmentId">Select</a>
+                            </td>
+                            <td>@department.DepartmentId</td>
+                            <td>@department.DepartmentName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
